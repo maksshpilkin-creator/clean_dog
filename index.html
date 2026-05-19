@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ЧистыйПёс — Груминг собак и кошек в Москве</title>
+    <meta
+      name="description"
+      content="Профессиональный груминг питомцев. Онлайн-запись за 2 минуты. От 400 ₽."
+    />
+    <link rel="canonical" href="https://chistiypes.netlify.app/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "PetStore",
+        "name": "ЧистыйПёс",
+        "description": "Профессиональный груминг собак и кошек в Москве. Онлайн-запись через Telegram.",
+        "url": "https://chistiypes.netlify.app/",
+        "telephone": "+7 495 000 00 00",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ул. Ленина, 1",
+          "addressLocality": "Москва",
+          "addressCountry": "RU"
+        },
+        "openingHours": "Mo-Su 10:00-21:00",
+        "priceRange": "₽₽",
+        "image": "https://chistiypes.netlify.app/assets/og.jpg",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "500"
+        }
+      }
+    </script>
+    <meta name="theme-color" content="#F2EDE3" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-icon" href="/assets/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta property="og:title" content="ЧистыйПёс — Груминг собак и кошек в Москве" />
+    <meta
+      property="og:description"
+      content="Профессиональный груминг питомцев. Онлайн-запись за 2 минуты. От 400 ₽."
+    />
+    <!-- TODO assets/og.jpg 1200x630: warm beige background, dog photo right, headline left "ЧистыйПёс — Груминг в Москве", accent-colored CTA pill -->
+    <meta property="og:image" content="https://chistiypes.netlify.app/assets/og.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chistiypes.netlify.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ЧистыйПёс — Груминг собак и кошек в Москве" />
+    <meta
+      name="twitter:description"
+      content="Профессиональный груминг питомцев. Онлайн-запись за 2 минуты. От 400 ₽."
+    />
+    <meta name="twitter:image" content="https://chistiypes.netlify.app/assets/og.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header id="header" class="site-header">
+      <div class="container site-header__inner">
+        <a href="#hero" class="site-header__brand">
+          <span class="site-header__logo-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.7 17.9c-2.5-2.9-4.2-6.3-3.1-8.2.9-1.6 3.5-1 5.3.2 1.3.9 2 2.1 2.4 3.4.6-.2 1.2-.2 1.8-.2.7 0 1.3.1 1.9.3.4-1.4 1.2-2.6 2.5-3.5 1.8-1.2 4.3-1.8 5.2-.2 1.2 2-.7 5.6-3.3 8.5.5 1 .8 2.1.8 3.3 0 4.3-3.1 7.1-7.2 7.1s-7.2-2.8-7.2-7.1c0-1.3.3-2.5.9-3.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14.3 20.4h.1M19.7 20.4h.1M15.4 24c.9.6 2.3.6 3.2 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="site-header__logo-copy">
+            <span class="site-header__logo-text">ЧистыйПёс</span>
+            <span class="site-header__logo-sub">салон груминга</span>
+          </span>
+        </a>
+        <nav class="site-header__nav" id="site-nav" aria-label="Основное меню">
+          <a href="#breeds">Услуги</a>
+          <a href="#breeds">Породы</a>
+          <a href="#pricing">Цены</a>
+          <a href="#masters">Мастера</a>
+          <a href="#masters">Акции</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#footer">Контакты</a>
+        </nav>
+        <div class="site-header__aside">
+          <a class="site-header__phone" href="tel:+74950000000">+7 (495) 000-00-00</a>
+          <a class="btn-primary site-header__cta" href="https://t.me/devbymax">Записаться</a>
+        </div>
+        <button
+          type="button"
+          class="site-header__burger"
+          id="burger"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Открыть меню"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="16" height="2" rx="1" fill="currentColor" />
+            <rect x="4" y="11" width="16" height="2" rx="1" fill="currentColor" />
+            <rect x="4" y="16" width="16" height="2" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-hidden="true" aria-label="Мобильное меню">
+        <div class="mobile-menu__inner">
+          <ul class="mobile-menu__list">
+            <li><a href="#breeds">Услуги</a></li>
+            <li><a href="#breeds">Породы</a></li>
+            <li><a href="#pricing">Цены</a></li>
+            <li><a href="#showcase">Запись</a></li>
+            <li><a href="#masters">Мастера</a></li>
+            <li><a href="#masters">Акции</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#footer">Контакты</a></li>
+          </ul>
+          <a class="btn-primary mobile-menu__cta" href="https://t.me/devbymax">Записаться</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero__media" aria-hidden="true">
+          <div class="hero__photo-wrap">
+            <img
+              class="hero__photo"
+              src="assets/hero-scene.png"
+              alt=""
+              width="1672"
+              height="768"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+        <div class="container hero__grid">
+          <div class="hero__content" data-reveal-stagger>
+            <span class="badge hero__badge" data-reveal>Профессиональный уход с любовью</span>
+            <h1 class="hero__title" data-reveal>
+              Красота, комфорт и забота для вашего <span class="hero__accent accent-word">любимца</span>
+            </h1>
+            <p class="hero__sub" data-reveal>
+              Профессиональный груминг собак и кошек. Без стресса для животного, без очередей для вас.
+            </p>
+            <ul class="hero__checks" data-reveal>
+              <li>✓ Ответ в Telegram в течение часа</li>
+              <li>✓ Готово за 1–2 часа</li>
+            </ul>
+            <div class="hero__actions" data-reveal>
+              <a class="btn-primary" href="https://t.me/chistiypes">Записаться онлайн →</a>
+              <span class="hero__gift" aria-label="Скидка на первое посещение">
+                <span class="hero__gift-icon" aria-hidden="true">□</span>
+                <span>Скидка 10% на первое<br />посещение</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="breeds" class="breeds">
+        <div class="container">
+          <span class="deco-paw deco-paw--breeds-1" aria-hidden="true"></span>
+          <span class="deco-paw deco-paw--breeds-2" aria-hidden="true"></span>
+          <span class="deco-paw deco-paw--breeds-3" aria-hidden="true"></span>
+          <header class="section-head section-head--row" data-reveal>
+            <div>
+              <h2>Услуги по породам <span aria-hidden="true">🐾</span></h2>
+              <p class="section-sub">Подбираем стрижку под стандарт породы и характер шерсти</p>
+            </div>
+            <button class="section-link breeds-modal-trigger" type="button" id="open-breeds-modal" aria-haspopup="dialog">
+              Смотреть все породы →
+            </button>
+          </header>
+          <div class="breeds-grid" data-reveal-stagger>
+            <article class="breed-card">
+              <div class="breed-card__content">
+                <h3>Йоркширский терьер</h3>
+                <p class="breed-card__text">Гигиенический уход, стрижка</p>
+                <p class="breed-card__price">от 2 500 ₽</p>
+              </div>
+              <img
+                class="breed-photo"
+                src="dogs/ChatGPT Image 18 мая 2026 г., 19_16_41 (1).png"
+                alt="Йоркширский терьер"
+                width="90"
+                height="90"
+                loading="lazy"
+                decoding="async"
+              />
+            </article>
+            <article class="breed-card">
+              <div class="breed-card__content">
+                <h3>Шпиц</h3>
+                <p class="breed-card__text">Комплексный уход, вычёсывание</p>
+                <p class="breed-card__price">от 2 800 ₽</p>
+              </div>
+              <img
+                class="breed-photo"
+                src="dogs/ChatGPT Image 18 мая 2026 г., 19_16_41 (2).png"
+                alt="Шпиц"
+                width="90"
+                height="90"
+                loading="lazy"
+                decoding="async"
+              />
+            </article>
+            <article class="breed-card">
+              <div class="breed-card__content">
+                <h3>Мальтезе</h3>
+                <p class="breed-card__text">Стрижка, уход за глазами и ушами</p>
+                <p class="breed-card__price">от 2 600 ₽</p>
+              </div>
+              <img
+                class="breed-photo"
+                src="dogs/ChatGPT Image 18 мая 2026 г., 19_16_41 (3).png"
+                alt="Мальтезе"
+                width="90"
+                height="90"
+                loading="lazy"
+                decoding="async"
+              />
+            </article>
+            <article class="breed-card">
+              <div class="breed-card__content">
+                <h3>Кокер-спаниель</h3>
+                <p class="breed-card__text">Линька, купание, гигиена</p>
+                <p class="breed-card__price">от 3 200 ₽</p>
+              </div>
+              <img
+                class="breed-photo"
+                src="dogs/ChatGPT Image 18 мая 2026 г., 19_16_41 (4).png"
+                alt="Кокер-спаниель"
+                width="90"
+                height="90"
+                loading="lazy"
+                decoding="async"
+              />
+            </article>
+            <article class="breed-card">
+              <div class="breed-card__content">
+                <h3>Пудель</h3>
+                <p class="breed-card__text">Стрижка, тримминг, уход за шерстью</p>
+                <p class="breed-card__price">от 3 500 ₽</p>
+              </div>
+              <img
+                class="breed-photo"
+                src="dogs/ChatGPT Image 18 мая 2026 г., 19_16_42 (5).png"
+                alt="Пудель"
+                width="90"
+                height="90"
+                loading="lazy"
+                decoding="async"
+              />
+            </article>
+          </div>
+          <p class="breeds__note" data-reveal>для крупных и нестандартных пород действует индивидуальный расчёт.</p>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing">
+        <div class="container">
+          <div class="pricing-card" data-reveal>
+            <div class="pricing-card__grid">
+              <div class="pricing-card__intro">
+                <h2>Популярные услуги и цены</h2>
+                <p class="section-sub">
+                  Актуальный прайс 2026 года. Финальная стоимость зависит от состояния шерсти.
+                </p>
+                <a class="btn-primary pricing-card__intro-cta" href="https://t.me/chistiypes">Смотреть полный прайс</a>
+              </div>
+              <div class="pricing-card__body">
+                <ul class="pricing-prices">
+                  <li class="price-row">
+                    <span class="price-name">Стрижка модельная</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 1 500 ₽</span>
+                  </li>
+                  <li class="price-row">
+                    <span class="price-name">Купание и сушка</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 800 ₽</span>
+                  </li>
+                  <li class="price-row">
+                    <span class="price-name">Экспресс-мытьё лап</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 400 ₽</span>
+                  </li>
+                  <li class="price-row">
+                    <span class="price-name">Педикюр (стрижка когтей)</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 400 ₽</span>
+                  </li>
+                  <li class="price-row">
+                    <span class="price-name">Чистка ушей</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 300 ₽</span>
+                  </li>
+                  <li class="price-row">
+                    <span class="price-name">Тримминг</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 2 200 ₽</span>
+                  </li>
+                  <li class="price-row">
+                    <span class="price-name">Распутывание колтунов</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 600 ₽</span>
+                  </li>
+                  <li class="price-row">
+                    <span class="price-name">Комплекс (стрижка + купание + педикюр + уши)</span>
+                    <span class="price-leader" aria-hidden="true"></span>
+                    <span class="price-value">от 2 500 ₽</span>
+                  </li>
+                </ul>
+                <a class="btn-ghost pricing-card__cta" href="https://t.me/chistiypes">Уточнить цену в Telegram →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcase" class="showcase">
+        <div class="container showcase__grid">
+          <div class="ba-card card" data-reveal>
+            <div class="card-headline-row">
+              <h3>До и после <span aria-hidden="true">🐾</span></h3>
+              <a class="section-link" href="#reviews">Смотреть все работы →</a>
+            </div>
+            <div class="ba-frame" id="ba-frame" aria-label="Сравнение до и после">
+              <img
+                class="ba-after"
+                src="dogs/ChatGPT Image 19 мая 2026 г., 21_04_56.png"
+                alt="После груминга"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="ba-before"
+                id="ba-before"
+                src="dogs/ChatGPT Image 19 мая 2026 г., 21_04_48.png"
+                alt="До груминга"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <button
+                type="button"
+                class="ba-handle"
+                id="ba-handle"
+                tabindex="0"
+                aria-label="Разделитель до и после"
+              >
+                <span class="ba-handle__line" aria-hidden="true"></span>
+                <span class="ba-handle__grip" aria-hidden="true">⇆</span>
+              </button>
+            </div>
+            <div class="ba-caption-row">
+              <span class="ba-caption-side">До</span>
+              <span class="ba-caption-center">Потяните разделитель, чтобы увидеть результат</span>
+              <span class="ba-caption-side">После</span>
+            </div>
+          </div>
+
+          <div class="booking-card" data-reveal>
+            <h3>Запись онлайн <span aria-hidden="true">🐾</span></h3>
+            <p class="section-sub showcase__form-sub">Выберите день и удобное время — подтвердим в Telegram</p>
+            <div class="booking-card__layout">
+              <div class="calendar" id="calendar">
+                <div class="calendar__head">
+                  <button type="button" class="calendar__nav" id="cal-prev" aria-label="Предыдущий месяц">‹</button>
+                  <p class="calendar__label" id="cal-label">Май 2026</p>
+                  <button type="button" class="calendar__nav" id="cal-next" aria-label="Следующий месяц">›</button>
+                </div>
+                <div class="calendar__weekdays" aria-hidden="true">
+                  <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                </div>
+                <div class="calendar__days" id="cal-days"></div>
+              </div>
+              <form class="booking-form card" id="booking-form" action="#" method="get" novalidate>
+                <p id="booking-form-status" class="booking-form__status" role="status" aria-live="polite" hidden></p>
+                <div class="booking-field">
+                  <label class="booking-label" for="bf-name">Ваше имя</label>
+                  <input
+                    class="booking-input"
+                    id="bf-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Ваше имя"
+                  />
+                  <small class="booking-field__error" aria-live="polite">Укажите имя</small>
+                </div>
+                <div class="booking-field">
+                  <label class="booking-label" for="bf-phone">Телефон</label>
+                  <input
+                    class="booking-input"
+                    id="bf-phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="+7 (___) ___-__-__"
+                  />
+                  <small class="booking-field__error" aria-live="polite">Укажите телефон</small>
+                </div>
+                <div class="booking-field">
+                  <label class="booking-label" for="bf-service">Услуга</label>
+                  <select class="booking-input booking-select" id="bf-service" name="service">
+                    <option value="" selected disabled>Услуга</option>
+                    <option value="Стрижка">Стрижка</option>
+                    <option value="Купание">Купание</option>
+                    <option value="Педикюр">Педикюр</option>
+                    <option value="Тримминг">Тримминг</option>
+                    <option value="Комплекс">Комплекс</option>
+                  </select>
+                  <small class="booking-field__error" aria-live="polite">Выберите услугу</small>
+                </div>
+                <div class="booking-field booking-field--slots">
+                  <fieldset class="booking-slots">
+                    <legend class="booking-slots__legend">Время</legend>
+                    <div class="booking-slots__row time-slots">
+                      <button type="button" class="slot-pill" data-time="10:00" aria-pressed="false">10:00</button>
+                      <button type="button" class="slot-pill" data-time="12:30" aria-pressed="false">12:30</button>
+                      <button type="button" class="slot-pill" data-time="15:00" aria-pressed="false">15:00</button>
+                      <button type="button" class="slot-pill" data-time="17:30" aria-pressed="false">17:30</button>
+                    </div>
+                  </fieldset>
+                  <small class="booking-field__error" aria-live="polite">Выберите время</small>
+                </div>
+                <button type="submit" class="btn-primary booking-submit" id="bf-submit" disabled aria-disabled="true">
+                  Записаться
+                </button>
+                <p class="booking-micro">Подтверждение придёт в Telegram в течение часа</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="masters" class="masters">
+        <div class="container masters__grid">
+          <div class="masters-card card" data-reveal>
+            <span class="section-label">Наши мастера</span>
+            <h3>Наши мастера 🐾</h3>
+            <p class="section-sub">Сертифицированные грумеры с опытом от 5 лет</p>
+            <div class="masters-row">
+              <div class="master-item">
+                <div class="master-avatar-wrap">
+                  <img
+                    class="master-avatar"
+                    src="assets/master-anna.png"
+                    width="200"
+                    height="200"
+                    alt="Анна Соколова"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="master-item__copy">
+                  <p class="master-item__name">Анна Соколова</p>
+                  <p class="master-item__role">Грумер · 8 лет опыта</p>
+                </div>
+              </div>
+              <div class="master-item">
+                <div class="master-avatar-wrap">
+                  <img
+                    class="master-avatar"
+                    src="assets/master-maria.png"
+                    width="200"
+                    height="200"
+                    alt="Мария Левина"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="master-item__copy">
+                  <p class="master-item__name">Мария Левина</p>
+                  <p class="master-item__role">Грумер-стилист · 6 лет опыта</p>
+                </div>
+              </div>
+              <div class="master-item">
+                <div class="master-avatar-wrap">
+                  <img
+                    class="master-avatar"
+                    src="assets/master-ekaterina.png"
+                    width="200"
+                    height="200"
+                    alt="Екатерина Лебедева"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="master-item__copy">
+                  <p class="master-item__name">Екатерина Лебедева</p>
+                  <p class="master-item__role">Грумер · 4 года опыта</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="subscription-card card-accent" data-reveal>
+            <span class="deco-paw deco-paw--subscription" aria-hidden="true"></span>
+            <h3 class="subscription-card__title">Абонемент заботы</h3>
+            <p class="subscription-card__text">5 визитов со скидкой 15% — экономия до 6 000 ₽ и приоритетная запись</p>
+            <ul class="subscription-card__list">
+              <li>Скидка до 15% на услуги</li>
+              <li>Приоритетная запись</li>
+              <li>Подарки и приятные бонусы</li>
+            </ul>
+            <a class="btn-ghost btn-ghost--on-accent subscription-card__cta" href="https://t.me/devbymax">Узнать подробнее →</a>
+            <span class="subscription-card__sticker" aria-hidden="true"><span>до</span><b>15%</b></span>
+          </aside>
+        </div>
+      </section>
+
+      <section id="addons" class="addons">
+        <div class="container">
+          <div class="addons-card">
+            <header class="addons-card__head" data-reveal>
+              <span class="section-label">Дополнительный уход</span>
+              <h2>Дополнительный уход</h2>
+              <p class="section-sub">Маленькие услуги, которые делают визит полным</p>
+            </header>
+            <div class="addons-grid" data-reveal-stagger>
+              <div class="icon-tile">
+                <span class="icon-tile__emoji" aria-hidden="true">🦷</span>
+                <span class="icon-tile__label">Чистка зубов</span>
+                <span class="icon-tile__price">от 700 ₽</span>
+              </div>
+              <div class="icon-tile">
+                <span class="icon-tile__emoji" aria-hidden="true">✂️</span>
+                <span class="icon-tile__label">Стрижка когтей</span>
+                <span class="icon-tile__price">от 400 ₽</span>
+              </div>
+              <div class="icon-tile">
+                <span class="icon-tile__emoji" aria-hidden="true">🛁</span>
+                <span class="icon-tile__label">Гипоаллергенное мытьё</span>
+                <span class="icon-tile__price">от 900 ₽</span>
+              </div>
+              <div class="icon-tile">
+                <span class="icon-tile__emoji" aria-hidden="true">👂</span>
+                <span class="icon-tile__label">Чистка ушей</span>
+                <span class="icon-tile__price">от 300 ₽</span>
+              </div>
+              <div class="icon-tile">
+                <span class="icon-tile__emoji" aria-hidden="true">🐾</span>
+                <span class="icon-tile__label">Гигиена подушечек лап</span>
+                <span class="icon-tile__price">от 400 ₽</span>
+              </div>
+              <div class="icon-tile">
+                <span class="icon-tile__emoji" aria-hidden="true">✨</span>
+                <span class="icon-tile__label">Парфюм для шерсти</span>
+                <span class="icon-tile__price">от 500 ₽</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" class="reviews">
+        <div class="container">
+          <div class="reviews__head" data-reveal>
+            <div>
+              <h2>Отзывы наших клиентов</h2>
+              <p class="section-sub">Что пишут владельцы после визита</p>
+            </div>
+          </div>
+          <div class="reviews__viewport">
+            <div class="reviews__track" id="reviews-track" data-reveal-stagger>
+              <article class="review-card card">
+                <div class="review-card__top">
+                  <div class="review-card__avatar-wrap">
+                    <img
+                      class="review-card__avatar"
+                      src="assets/review-olga.png"
+                      width="48"
+                      height="48"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <p class="review-card__name">Ольга</p>
+                    <p class="review-card__pet">Пудель Тоша</p>
+                  </div>
+                </div>
+                <p class="review-card__stars" aria-label="Пять звёзд">⭐⭐⭐⭐⭐</p>
+                <p class="review-card__text">
+                  Записалась через Telegram за две минуты, в день визита всё прошло без стресса для Тоши. Стрижка ровно по
+                  стандарту породы, и пахнет он теперь как новенький. Вернёмся точно.
+                </p>
+              </article>
+              <article class="review-card card">
+                <div class="review-card__top">
+                  <div class="review-card__avatar-wrap">
+                    <img
+                      class="review-card__avatar"
+                      src="assets/review-irina.png"
+                      width="48"
+                      height="48"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <p class="review-card__name">Ирина</p>
+                    <p class="review-card__pet">Мальтезе Микка</p>
+                  </div>
+                </div>
+                <p class="review-card__stars" aria-label="Пять звёзд">⭐⭐⭐⭐⭐</p>
+                <p class="review-card__text">
+                  Мастер очень аккуратно работает с длинной шерстью, без рывков и спешки. Микка обычно нервничает, а тут
+                  спокойно дала себя помыть и подстричь. Цена честная, без сюрпризов в чеке.
+                </p>
+              </article>
+              <article class="review-card card">
+                <div class="review-card__top">
+                  <div class="review-card__avatar-wrap">
+                    <img
+                      class="review-card__avatar"
+                      src="assets/review-dmitry.png"
+                      width="48"
+                      height="48"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <p class="review-card__name">Дмитрий</p>
+                    <p class="review-card__pet">Кокер-спаниель Барон</p>
+                  </div>
+                </div>
+                <p class="review-card__stars" aria-label="Пять звёзд">⭐⭐⭐⭐⭐</p>
+                <p class="review-card__text">
+                  Понравилось, что заранее согласовали длину и стиль — не пришлось переделывать. Запись подтвердили быстро,
+                  напомнили накануне. Барон вышел красавцем, в семье все довольны.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__logo">ЧистыйПёс</p>
+          <p class="site-footer__tag">Профессиональный уход за вашим питомцем. С любовью к каждому.</p>
+          <div class="site-footer__social">
+            <a
+              class="site-footer__social-link"
+              href="https://t.me/chistiypes"
+              aria-label="Telegram"
+              rel="noopener noreferrer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                />
+              </svg>
+            </a>
+            <a class="site-footer__social-link" href="#" aria-label="Instagram" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a class="site-footer__social-link" href="#" aria-label="ВКонтакте" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm2.666 17.01h-1.804c-.683 0-.893-.543-2.119-1.783-1.07-1.01-1.54-1.147-1.804-1.147-.365 0-.468.102-.468.593v1.631c0 .42-.134.672-1.25.672-1.84 0-3.89-1.117-5.33-3.195C4.454 11.766 4 9.93 4 9.366c0-.254.102-.487.593-.487h1.804c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.89 4.675.22 0 .322-.102.322-.66V9.804c-.068-1.184-.695-1.283-.695-1.707 0-.203.17-.407.44-.407h2.844c.372 0 .508.203.508.643v4.061c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.25-1.402 2.144-3.57 2.144-3.57.119-.254.322-.491.763-.491h1.804c.542 0 .66.28.542.813-.203.966-2.174 3.808-2.174 3.808-.203.339-.271.474 0 .847.203.271.88.847 1.335 1.368.847.966 1.5 1.77 1.677 2.328.17.542-.085.813-.593.813z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__col-title">Меню</p>
+          <ul class="site-footer__links">
+            <li><a href="#breeds">Услуги</a></li>
+            <li><a href="#pricing">Цены</a></li>
+            <li><a href="#showcase">Запись</a></li>
+            <li><a href="#masters">Мастера</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__col-title">Информация</p>
+          <ul class="site-footer__links">
+            <li><a href="#pricing">Прайс</a></li>
+            <li><a href="#showcase">Адрес</a></li>
+            <li><a href="#showcase">Часы работы</a></li>
+            <li><a href="#">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__col-title">Контакты</p>
+          <ul class="site-footer__links">
+            <li><a href="https://t.me/chistiypes">@chistiypes</a></li>
+            <li>Москва, ул. Ленина, 1</li>
+            <li>Пн–Вс · 10:00–21:00</li>
+          </ul>
+        </div>
+        <img
+          class="site-footer__decor-img"
+          src="assets/footer-still.png"
+          alt=""
+          aria-hidden="true"
+          width="280"
+          height="280"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="container site-footer__bottom">
+        <p>© 2026 ЧистыйПёс · Сделано devbymax</p>
+      </div>
+    </footer>
+
+    <div class="breeds-modal" id="breeds-modal" aria-hidden="true">
+      <div class="breeds-modal__backdrop" data-breeds-modal-close></div>
+      <section
+        class="breeds-modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="breeds-modal-title"
+        tabindex="-1"
+      >
+        <button class="breeds-modal__close" type="button" aria-label="Закрыть" data-breeds-modal-close>×</button>
+        <h2 id="breeds-modal-title">Породы и уход</h2>
+        <ul class="breeds-modal__list">
+          <li><span>Пудель</span><b>от 2 200 ₽</b></li>
+          <li><span>Йоркширский терьер</span><b>от 1 800 ₽</b></li>
+          <li><span>Шпиц</span><b>от 1 900 ₽</b></li>
+          <li><span>Мальтипу</span><b>от 2 000 ₽</b></li>
+          <li><span>Корги</span><b>от 2 100 ₽</b></li>
+          <li><span>Бишон, ши-тцу, шпиц мини</span><b>от 2 300 ₽</b></li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

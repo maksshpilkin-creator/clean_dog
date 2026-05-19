@@ -1,0 +1,121 @@
+# ЧистыйПёс — Pet Grooming Landing Page (Portfolio Showcase)
+
+## Project purpose
+Portfolio / showcase site for devbymax. NOT a real business, no real client.
+Goal: demonstrate to future devbymax clients that we can build polished landing pages.
+All copy, prices, masters, and reviews are realistic placeholders. CTA points to a placeholder Telegram.
+When a real grooming client signs, this layout gets cloned and re-skinned.
+
+---
+
+## Role
+Senior frontend dev + conversion designer.
+Stack: HTML + CSS + Vanilla JS only. No frameworks. No npm. No build step.
+Animations: GSAP 3 via CDN or pure CSS.
+Fonts: Google Fonts CDN (Syne + Inter).
+Language: Russian UI, English code/comments. Conversation in English.
+
+---
+
+## File Structure
+```
+index.html        all HTML, all sections
+css/style.css     all styles, CSS vars at top
+js/main.js        scroll-reveal, header, burger, calendar, before/after, carousel
+assets/           images, icons, favicon
+docs/             project.md, design.md, icp.md, prompts.md
+ref/              reference screenshots
+```
+
+---
+
+## Design Tokens
+```css
+--bg:           #F2EDE3
+--bg-alt:       #E8E2D4
+--surface:      #FFFFFF
+--surface-soft: #FAF7F0
+--accent:       #8FA76F
+--accent-dark:  #6E8654
+--text:         #1F1F1A
+--muted:        #8B8278
+--border:       rgba(31,31,26,0.08)
+--badge-bg:     #EFE9DA
+```
+Headings: Syne 600–700 | Body: Inter 400–500
+Section padding: 80–100px vertical / 56px mobile
+Container: max-width 1200px, padding 0 24px, centered
+
+---
+
+## Components
+
+**Button primary**
+`bg var(--accent) | color #FFFFFF | weight 600 | radius 10px | pad 14px 28px`
+hover: `bg var(--accent-dark), scale(1.02), transition 0.2s ease`
+
+**Button ghost**
+`bg transparent | border 1px solid var(--border) | color var(--text)`
+hover: `bg var(--surface-soft)`
+
+**Card**
+`bg var(--surface) | border 1px solid var(--border) | radius 16px | pad 24–32px`
+hover: `translateY(-4px), box-shadow 0 8px 32px rgba(31,31,26,0.06)`
+
+**Card accent** (subscription)
+`bg var(--accent) | color #FFFFFF | radius 20px`
+
+**Badge / tag pill**
+`bg var(--badge-bg) | color var(--text) | radius 100px | pad 6px 14px | 12px`
+
+---
+
+## Section Order
+| # | ID | Description |
+|---|-----|-------------|
+| 1 | `#header` | Sticky, soft shadow on scroll |
+| 2 | `#hero` | 2 cols: headline + dog photo + floating stats badge |
+| 3 | `#breeds` | 5 breed cards (mobile: horizontal scroll-snap) |
+| 4 | `#pricing` | Title left + 2-col price list right with dotted leaders |
+| 5 | `#showcase` | Before/After splitter + Online booking (calendar + form) |
+| 6 | `#masters` | Master cards + olive accent "Абонемент заботы −15%" card |
+| 7 | `#addons` | 6 icon tiles for additional care |
+| 8 | `#reviews` | 3 review cards with carousel arrows |
+| 9 | `#footer` | `--bg-alt` background, link columns + decorative image |
+
+---
+
+## Animation Rules
+| Element | Duration | Easing |
+|---------|----------|--------|
+| Hover micro | 0.2s | ease |
+| Card hover | 0.3s | ease |
+| Scroll reveal | 0.6s | ease-out |
+| Carousel slide | 0.4s | ease |
+
+Scroll reveal: `translateY(24px) + opacity 0 → translateY(0) + opacity 1`
+Trigger: IntersectionObserver, threshold 0.15, fire once. Stagger 0.1s.
+`prefers-reduced-motion`: all animations disabled.
+
+---
+
+## Code Rules
+- Output code immediately. No preamble.
+- Always return COMPLETE files. Never `/* rest unchanged */`.
+- Mobile first: 375px → 768px → 1200px.
+- No Lorem ipsum. All copy from `docs/project.md` verbatim.
+- No inline styles. Use CSS variables.
+- Semantic HTML: header, main, section, footer, nav.
+- All Telegram links: `https://t.me/chistiypes`.
+- PageSpeed target: 90+ mobile and desktop.
+
+---
+
+## Never
+- No frameworks or npm
+- No new sections without asking
+- No color changes without explicit request
+- No Lorem ipsum or invented Russian copy outside `docs/project.md`
+- No partial file output
+- No animations that cause layout shift
+- No real-business framing — this is a portfolio piece

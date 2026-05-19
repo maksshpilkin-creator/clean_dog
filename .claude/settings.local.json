@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls c:/projects_sites/dogs_wash/docs/)",
+      "Bash(ls c:/projects_sites/dogs_wash/ref/)",
+      "Bash(ls -la c:/projects_sites/dogs_wash/.cursorrules 2>nul; ls c:/projects_sites/dogs_wash/)",
+      "Bash(ls c:/projects_sites/dogs_wash/CLAUDE.md 2>nul; ls c:/projects_sites/dogs_wash/css/ c:/projects_sites/dogs_wash/js/ c:/projects_sites/dogs_wash/assets/)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__computer",
+      "mcp__Claude_in_Chrome__browser_batch",
+      "mcp__Claude_in_Chrome__get_page_text",
+      "mcp__Claude_in_Chrome__javascript_tool"
+    ],
+    "additionalDirectories": [
+      "c:\\projects_sites\\dogs_wash",
+      "C:\\projects_sites\\dogs_wash"
+    ]
+  }
+}
