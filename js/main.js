@@ -4,6 +4,43 @@
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TELEGRAM = "https://t.me/devbymax";
 
+  function initPreloader() {
+    var loader = document.getElementById("site-loader");
+    if (!loader) return;
+
+    var startedAt = Date.now();
+    var minVisible = prefersReducedMotion ? 0 : 650;
+    var didHide = false;
+
+    document.body.classList.add("is-loading");
+
+    function hideLoader() {
+      if (didHide) return;
+      didHide = true;
+
+      var elapsed = Date.now() - startedAt;
+      var delay = Math.max(minVisible - elapsed, 0);
+
+      window.setTimeout(function () {
+        loader.classList.add("is-leaving");
+        document.body.classList.remove("is-loading");
+
+        window.setTimeout(function () {
+          if (loader.parentNode) {
+            loader.parentNode.removeChild(loader);
+          }
+        }, prefersReducedMotion ? 0 : 500);
+      }, delay);
+    }
+
+    if (document.readyState === "complete") {
+      hideLoader();
+    } else {
+      window.addEventListener("load", hideLoader, { once: true });
+      window.setTimeout(hideLoader, 3500);
+    }
+  }
+
   function initHeaderScroll() {
     var header = document.getElementById("header");
     if (!header) return;
@@ -1163,6 +1200,7 @@
   }
 
   function init() {
+    initPreloader();
     initHeaderScroll();
     initHeaderAnchorOffset();
     initScrollReveal();
