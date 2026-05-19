@@ -10,7 +10,11 @@
       "mcp__Claude_in_Chrome__computer",
       "mcp__Claude_in_Chrome__browser_batch",
       "mcp__Claude_in_Chrome__get_page_text",
-      "mcp__Claude_in_Chrome__javascript_tool"
+      "mcp__Claude_in_Chrome__javascript_tool",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\projects_sites\\\\clean_dog\\\\CLEAN_DOG\\\\components\\\\ui\")",
+      "WebFetch(domain:21st.dev)",
+      "PowerShell(\\(Get-Content \"C:\\\\projects_sites\\\\clean_dog\\\\CLEAN_DOG\\\\components\\\\ui\\\\unique-loader-components.tsx\" -Raw\\)[617..660] -join '')",
+      "PowerShell($content = Get-Content \"C:\\\\projects_sites\\\\clean_dog\\\\CLEAN_DOG\\\\components\\\\ui\\\\unique-loader-components.tsx\" -Raw; $idx = $content.IndexOf\\('char ==='\\); $snippet = $content.Substring\\($idx, 40\\); [System.Text.Encoding]::UTF8.GetBytes\\($snippet\\) | ForEach-Object { '{0:X2}' -f $_ })"
     ],
     "additionalDirectories": [
       "c:\\projects_sites\\dogs_wash",
