@@ -41,6 +41,73 @@
     }
   }
 
+  function initCustomCursor() {
+    var ring = document.getElementById("cursor-ring");
+    var dot = document.getElementById("cursor-dot");
+    if (!ring || !dot || prefersReducedMotion) return;
+
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+
+    var targetX = 0;
+    var targetY = 0;
+    var ringX = 0;
+    var ringY = 0;
+    var rafId = null;
+    var isVisible = false;
+    var hoverSelector = 'a, button, [role="button"], input, textarea, select, label, summary, [data-cursor-hover]';
+
+    document.body.classList.add("has-custom-cursor");
+
+    function setVisible(visible) {
+      if (isVisible === visible) return;
+      isVisible = visible;
+      ring.classList.toggle("is-visible", visible);
+      dot.classList.toggle("is-visible", visible);
+    }
+
+    function setHovering(hovering) {
+      ring.classList.toggle("is-hovering", hovering);
+      dot.classList.toggle("is-hovering", hovering);
+    }
+
+    function render() {
+      ringX += (targetX - ringX) * 0.1;
+      ringY += (targetY - ringY) * 0.1;
+
+      dot.style.transform = "translate3d(" + targetX + "px, " + targetY + "px, 0) translate(-50%, -50%)";
+      ring.style.transform = "translate3d(" + ringX + "px, " + ringY + "px, 0) translate(-50%, -50%)";
+
+      rafId = window.requestAnimationFrame(render);
+    }
+
+    function onMouseMove(e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      setVisible(true);
+      setHovering(!!e.target.closest(hoverSelector));
+    }
+
+    function onMouseLeave() {
+      setVisible(false);
+    }
+
+    function onMouseEnter() {
+      setVisible(true);
+    }
+
+    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mouseleave", onMouseLeave);
+    document.addEventListener("mouseenter", onMouseEnter);
+    rafId = window.requestAnimationFrame(render);
+
+    window.addEventListener("pagehide", function () {
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseleave", onMouseLeave);
+      document.removeEventListener("mouseenter", onMouseEnter);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    });
+  }
+
   function initHeaderScroll() {
     var header = document.getElementById("header");
     if (!header) return;
@@ -1201,6 +1268,7 @@
 
   function init() {
     initPreloader();
+    initCustomCursor();
     initHeaderScroll();
     initHeaderAnchorOffset();
     initScrollReveal();

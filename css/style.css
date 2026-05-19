@@ -33,6 +33,10 @@
   --loader-dot: var(--accent);
   --loader-dot-muted: var(--muted);
   --loader-dot-glow: var(--accent-glow);
+  --cursor-color: var(--accent-dark);
+  --cursor-border: var(--accent);
+  --cursor-border-active: var(--accent-dark);
+  --cursor-fill-active: var(--accent-glow);
   --error: #c25b4a;
   --header-h: 72px;
 }
@@ -207,6 +211,61 @@ body.is-loading {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform, width, height, opacity;
+}
+
+.custom-cursor--ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--cursor-border);
+  background-color: transparent;
+  box-shadow: 0 8px 28px var(--accent-glow);
+  transition: opacity 0.3s ease, width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.custom-cursor--dot {
+  z-index: 10001;
+  width: 8px;
+  height: 8px;
+  background-color: var(--cursor-color);
+  box-shadow: 0 0 14px var(--accent-glow);
+  transition: opacity 0.3s ease, width 0.2s ease, height 0.2s ease;
+}
+
+body.has-custom-cursor .custom-cursor.is-visible {
+  opacity: 1;
+}
+
+body.has-custom-cursor .custom-cursor--ring.is-hovering {
+  width: 52px;
+  height: 52px;
+  border-color: var(--cursor-border-active);
+  background-color: var(--cursor-fill-active);
+}
+
+body.has-custom-cursor .custom-cursor--dot.is-hovering {
+  width: 6px;
+  height: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
   }
 }
 
@@ -4723,6 +4782,10 @@ body.breeds-modal-open {
 
   .site-loader__dots span {
     animation: none;
+  }
+
+  .custom-cursor {
+    display: none;
   }
 
   .breed-card:hover,
